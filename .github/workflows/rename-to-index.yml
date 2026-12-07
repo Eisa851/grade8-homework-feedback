@@ -1,0 +1,20 @@
+name: Rename uploaded file to index.html
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file to index.html
+        run: |
+          git config user.name "Eisa851"
+          git config user.email "Eisa851@users.noreply.github.com"
+          git mv ba-nian-ji-zuo-ye-da-qia-fan-kui.html index.html
+          git commit -m "Rename ba-nian-ji-zuo-ye-da-qia-fan-kui.html to index.html"
+          git push
